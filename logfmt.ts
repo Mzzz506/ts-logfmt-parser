@@ -12,7 +12,7 @@ export function parse(line: string): Record<string, string> {
 export function format(rec: Record<string, unknown>): string {
   return Object.entries(rec).map(([k, raw]) => {
     let v = String(raw);
-    if (/\s|[\\"]/.test(v)) v = '"' + v.replace(/[\\"]/g, '\\$&') + '"';
+    if (v === "" || /\s|[\\"]/.test(v)) v = '"' + v.replace(/[\\"]/g, '\\$&') + '"';
     return k + "=" + v;
   }).join(" ");
 }

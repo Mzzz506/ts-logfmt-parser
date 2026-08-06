@@ -2,9 +2,10 @@
 
 Parse and emit logfmt (key=value) log lines — zero dependencies, handles quoting.
 
-No dependencies, no service to run — just the standard library.
+TypeScript Logfmt Parser uses only the typescript standard library; there is no service or dependency to install.
 
 ```
 logfmt.ts
 ```
-See the test next to the source for usage.
+
+Run the TypeScript Logfmt Parser test next to the implementation for concrete examples.
