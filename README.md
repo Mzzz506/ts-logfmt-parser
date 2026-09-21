@@ -1,11 +1,11 @@
 # logfmt line parser & formatter
 
-Parse and emit logfmt (key=value) log lines — zero dependencies, handles quoting.
+We needed a way to parse and emit key=value log lines without bloating the bundle. This handles the quoting edge cases. The single real gotcha with logfmt is preserving spaces inside quoted values without breaking the tokenizer. This implementation gets that right.
 
-TypeScript Logfmt Parser uses only the typescript standard library; there is no service or dependency to install.
+The TypeScript Logfmt Parser relies entirely on the standard library. You install nothing.
 
 ```
 logfmt.ts
 ```
 
-Run the TypeScript Logfmt Parser test next to the implementation for concrete examples.
+Look at the test file next to the source code. It demonstrates the exact parsing behavior for those tricky escaped strings.
