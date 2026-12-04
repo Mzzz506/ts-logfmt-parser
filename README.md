@@ -1,13 +1,15 @@
 # logfmt line parser & formatter
 
-I built this for my SaaS. You need to parse structured logs without pulling in a massive dependency tree. This parses and emits logfmt key-value pairs. It handles the quoting.
+Parse and emit logfmt (key=value) log lines — zero dependencies, handles quoting.
 
-The one real gotcha with logfmt is escaped quotes inside values. Parsers usually choke when a value contains a literal quote character. This implementation tracks the escape state correctly. Your log pipeline will not drop lines.
-
-It relies strictly on the TypeScript standard library. No external services. No extra packages to audit.
+TypeScript Logfmt Parser uses only the typescript standard library; there is no service or dependency to install.
 
 ```
 logfmt.ts
 ```
+Run the TypeScript Logfmt Parser test next to the implementation for concrete examples.
 
-Look at the test file next to the implementation. It shows exactly how the parser handles edge cases.
+## Common questions
+
+**Why is there no client library in the dependencies?**  
+One is not needed: the call is a single HTTPS call inside `logfmt.test.ts`, and `npx tsx` is the only tooling involved. For a logfmt example that is the entire dependency story.
